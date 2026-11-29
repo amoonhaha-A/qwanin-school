@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوانين وضوابط التعلم عن بُعد | مدرسة سوق الليل والمقرقم الابتدائية</title>
+    
+    <!-- استدعاء Tailwind CSS للتصميم المتجاوب والمرن -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء خط Tajawal و Cairo من Google Fonts للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة الأيقونات Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    
+    <!-- استدعاء مكتبة Tone.js للمؤثرات الصوتية اللطيفة عند فتح الظرف -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* =========================================
+           متغيرات الهوية البصرية الأولى: باستيل هادئ ومريح للعين
+           ========================================= */
+        :root {
+            --teal-soft: #2a8a8e;
+            --teal-pale: #e6f6f6;
+            --mint-soft: #2e8b67;
+            --mint-pale: #e7f6ef;
+            --lavender-soft: #6f56a8;
+            --lavender-pale: #f0ecfa;
+            --peach-soft: #c26a3a;
+            --peach-pale: #fdf0e6;
+            --rose-soft: #b84a78;
+            --rose-pale: #fcebf2;
+            --bg-canvas: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(42, 138, 142, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 18%, rgba(111, 86, 168, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(46, 139, 103, 0.08) 0%, transparent 48%),
+                radial-gradient(circle at 88% 85%, rgba(194, 106, 58, 0.08) 0%, transparent 48%);
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           تصميم وحركات الظرف البريدي التفاعلي (3D CSS)
+           ========================================= */
+        .envelope-wrapper {
+            perspective: 1400px;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-6px);
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
+            height: 275px;
+            margin: 0 auto;
+            border-radius: 22px;
+            box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
+            transition: all 0.5s ease;
+        }
+
+        /* جسم الظرف الخلفي */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            z-index: 1;
+        }
+
+        /* البطاقة الورقية داخل الظرف */
+        .envelope-letter {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 14px;
+            height: 86%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 18px;
+            z-index: 2;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), z-index 0.1s 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px dashed #cbd5e1;
+        }
+
+        /* الجيب الأمامي للظرف */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 22px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 100%);
+            clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* المثلث السفلي للظرف وعليه العنوان والأيقونة */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            border-radius: 22px;
+            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 18px;
+            padding-left: 24px;
+            padding-right: 24px;
+            text-align: center;
+        }
+
+        /* غطاء الظرف العلوي المتحرك */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            z-index: 5;
+            border-radius: 22px 22px 0 0;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s 0.2s;
+            pointer-events: none;
+        }
+
+        /* ختم الشمع / الأيقونة على الغطاء */
+        .envelope-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+            transition: all 0.4s ease;
+        }
+
+        /* حالة الظرف المفتوح */
+        .envelope-wrapper.is-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.is-open .envelope-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.is-open .envelope-letter {
+            transform: translateY(-110px);
+            z-index: 6;
+            box-shadow: 0 16px 30px rgba(15, 23, 42, 0.15);
+        }
+
+        /* =========================================
+           لوحة الألوان الأولى الهادئة والمريحة للعين
+           (مع تبديل ألوان الظرف الأول والظرف الخامس فقط)
+           ========================================= */
+
+        /* 1. الظرف الأول: وردي وزهري أنيق بلمسة ذهبية (مبدّل من الخامس) */
+        .env-1 .envelope-container {
+            border: 2px solid #e4a5be;
+            box-shadow: 0 16px 32px -10px rgba(184, 74, 120, 0.14), 0 0 0 4px rgba(245, 224, 150, 0.35);
+        }
+        .env-1 .envelope-back { background: linear-gradient(135deg, #d78aa9, #ebd082); }
+        .env-1 .envelope-front { background: linear-gradient(135deg, #f9d5e4 0%, #fcebf2 60%, #f7e9be 100%); }
+        .env-1 .envelope-pocket {
+            background: linear-gradient(to top, #fcebf2 0%, #f9dce8 100%);
+            border-bottom: 3px solid #d4af37;
+        }
+        .env-1 .envelope-flap { background: linear-gradient(135deg, #f4c2d7 0%, #f7e6b5 100%); }
+        .env-1 .envelope-seal {
+            background: linear-gradient(135deg, #b84a78, #d16894);
+            border: 3px solid #f5df93;
+            color: #fffdf5;
+        }
+        .env-1 .envelope-letter { border-color: #e4a5be; }
+
+        /* 2. الظرف الثاني: أخضر نعناعي هادئ (Mint) */
+        .env-2 .envelope-container { border: 2px solid #9bd7bd; }
+        .env-2 .envelope-back { background-color: #81c6a8; }
+        .env-2 .envelope-front { background-color: #c9eedd; }
+        .env-2 .envelope-pocket { background-color: #e7f6ef; border-bottom: 3px solid #2e8b67; }
+        .env-2 .envelope-flap { background-color: #b3e4ce; }
+        .env-2 .envelope-seal { background-color: #2e8b67; border: 3px solid #ffffff; color: #ffffff; }
+        .env-2 .envelope-letter { border-color: #9bd7bd; }
+
+        /* 3. الظرف الثالث: بنفسجي ناعم (Lavender) */
+        .env-3 .envelope-container { border: 2px solid #b9a9e3; }
+        .env-3 .envelope-back { background-color: #9f8cd4; }
+        .env-3 .envelope-front { background-color: #dcd3f5; }
+        .env-3 .envelope-pocket { background-color: #f0ecfa; border-bottom: 3px solid #6f56a8; }
+        .env-3 .envelope-flap { background-color: #cbbef0; }
+        .env-3 .envelope-seal { background-color: #6f56a8; border: 3px solid #ffffff; color: #ffffff; }
+        .env-3 .envelope-letter { border-color: #b9a9e3; }
+
+        /* 4. الظرف الرابع: ذهبي / خوخي دافئ (Peach / Warm Gold) */
+        .env-4 .envelope-container { border: 2px solid #e7bc97; }
+        .env-4 .envelope-back { background-color: #d4a176; }
+        .env-4 .envelope-front { background-color: #f8dec8; }
+        .env-4 .envelope-pocket { background-color: #fdf0e6; border-bottom: 3px solid #c26a3a; }
+        .env-4 .envelope-flap { background-color: #f2cdb0; }
+        .env-4 .envelope-seal { background-color: #c26a3a; border: 3px solid #ffffff; color: #ffffff; }
+        .env-4 .envelope-letter { border-color: #e7bc97; }
+
+        /* 5. الظرف الخامس: تركوازي هادئ (Teal - مبدّل من الأول) */
+        .env-5 .envelope-container { border: 2px solid #99d5d7; }
+        .env-5 .envelope-back { background-color: #82c7ca; }
+        .env-5 .envelope-front { background-color: #cbecee; }
+        .env-5 .envelope-pocket { background-color: #e6f6f6; border-bottom: 3px solid #2a8a8e; }
+        .env-5 .envelope-flap { background-color: #b4e2e4; }
+        .env-5 .envelope-seal { background-color: #2a8a8e; border: 3px solid #ffffff; color: #ffffff; }
+        .env-5 .envelope-letter { border-color: #99d5d7; }
+
+        /* حركات عائمة لطيفة للأيقونات في الخلفية */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 6.5s ease-in-out 2s infinite;
+        }
+
+        /* تنسيقات الطباعة النظيفة للبطاقة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-area, #printable-area * {
+                visibility: visible;
+            }
+            #printable-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-height: none !important;
+                overflow: visible !important;
+                background: white !important;
+                box-shadow: none !important;
+                border: 2px solid #cbd5e1 !important;
+                padding: 24px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- عناصر زخرفية عائمة في الخلفية بألوان باستيل هادئة -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- موجة علوية ناعمة -->
+        <svg class="w-full h-24 md:h-28 opacity-80" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none">
+            <path d="M0,0 L1440,0 L1440,42 Q1080,98 720,44 T0,72 Z" fill="#e6f6f6"/>
+            <path d="M0,0 L1440,0 L1440,24 Q1080,74 720,28 T0,48 Z" fill="#e7f6ef" fill-opacity="0.85"/>
+        </svg>
+
+        <div class="hidden lg:block absolute top-40 right-8 text-[#2a8a8e]/15 animate-float">
+            <i data-lucide="book-open" class="w-20 h-20"></i>
+        </div>
+        <div class="hidden lg:block absolute top-48 left-10 text-[#6f56a8]/15 animate-float-delayed">
+            <i data-lucide="sparkles" class="w-16 h-16"></i>
+        </div>
+        <div class="hidden lg:block absolute bottom-24 right-14 text-[#c26a3a]/15 animate-float-delayed">
+            <i data-lucide="award" class="w-16 h-16"></i>
+        </div>
+        <div class="hidden lg:block absolute bottom-28 left-14 text-[#2e8b67]/15 animate-float">
+            <i data-lucide="graduation-cap" class="w-20 h-20"></i>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للتطبيق -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+        
+        <!-- ==========================================
+             1. الترويسة العلوية (Header)
+             ========================================== -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border border-slate-200/80 p-5 md:p-6 mb-10 relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                
+                <!-- أقصى اليمين: شعار وزارة التعليم السعودية -->
+                <div class="flex items-center gap-3.5 bg-[#e6f6f6]/80 px-4 py-3 rounded-2xl border border-[#99d5d7] shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-[#2a8a8e] text-white flex flex-col items-center justify-center shadow-2xs p-1.5">
+                        <svg viewBox="0 0 36 28" class="w-8 h-7 fill-current">
+                            <circle cx="8" cy="5" r="1.5" opacity="0.75"/>
+                            <circle cx="13" cy="3.5" r="1.7" opacity="0.9"/>
+                            <circle cx="18" cy="2.5" r="1.9"/>
+                            <circle cx="23" cy="3.5" r="1.7" opacity="0.9"/>
+                            <circle cx="28" cy="5" r="1.5" opacity="0.75"/>
+                            <circle cx="10.5" cy="8.5" r="1.5" opacity="0.85"/>
+                            <circle cx="15.5" cy="7.5" r="1.8" opacity="0.95"/>
+                            <circle cx="20.5" cy="7.5" r="1.8" opacity="0.95"/>
+                            <circle cx="25.5" cy="8.5" r="1.5" opacity="0.85"/>
+                            <path d="M5,14 Q18,19 31,14 L31,16.5 Q18,21.5 5,16.5 Z" opacity="0.95"/>
+                            <path d="M12,21 L24,25 M24,21 L12,25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[#226f72] font-extrabold text-lg leading-tight">وزارة التعليم</div>
+                        <div class="text-[#2a8a8e] text-xs font-bold tracking-wide">Ministry of Education</div>
+                        <div class="text-[11px] text-slate-600 font-semibold mt-0.5">المملكة العربية السعودية</div>
+                    </div>
+                </div>
+
+                <!-- المنتصف: العنوان الرئيسي واسم المدرسة والمساعد الإداري -->
+                <div class="text-center flex-1">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
+                        قوانين وضوابط التعلم عن بُعد
+                    </h1>
+                    <div class="w-32 h-1 bg-gradient-to-r from-[#2a8a8e] via-[#2e8b67] to-[#6f56a8] mx-auto my-2 rounded-full opacity-75"></div>
+
+                    <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#e7f6ef] text-[#236d50] border border-[#9bd7bd]">
+                            <i data-lucide="school" class="w-4 h-4"></i>
+                            <span>مدرسة سوق الليل والمقرقم الابتدائية</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#f0ecfa] text-[#57418c] border border-[#b9a9e3]">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                            <span>إعداد: المساعد الإداري / آمنة شعبي</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- أقصى اليسار: أزرار التحكم (فتح/إغلاق الكل + الصوت) -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2 shrink-0">
+                    <button id="toggleAllBtn" onclick="toggleAllEnvelopes()" class="flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-[#2a8a8e] hover:bg-[#227477] text-white shadow-2xs transition cursor-pointer">
+                        <i id="toggleAllIcon" data-lucide="mail-open" class="w-4 h-4"></i>
+                        <span id="toggleAllText">فتح جميع الأظرف</span>
+                    </button>
+
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer" title="تفعيل أو كتم المؤثرات الصوتية">
+                        <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4 text-[#2a8a8e]"></i>
+                        <span id="soundText" class="hidden sm:inline">الصوت: مفعّل</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- رسالة ترحيبية وتوجيهية -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <p class="text-slate-600 text-sm sm:text-base font-medium bg-white/90 backdrop-blur-xs py-2.5 px-5 rounded-2xl border border-slate-200/80 inline-block shadow-2xs">
+                ✨ انقر على أي ظرف لفتحه وإبراز البطاقة، ثم اضغط على <span class="font-extrabold text-[#2a8a8e] underline decoration-[#99d5d7] decoration-2">"قراءة البطاقة كاملة"</span> لعرض القوانين بوضوح أو طباعتها ومشاركتها.
+            </p>
+        </div>
+
+        <!-- ==========================================
+             2. شبكة الأظرف البريدية التفاعلية (5 أظرف)
+             ========================================== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20 pt-10 pb-8 items-center max-w-5xl mx-auto">
+
+            <!-- الظرف الأول: وردي وزهري أنيق بلمسة ذهبية -->
+            <div class="flex flex-col items-center">
+                <div id="env-wrapper-1" class="envelope-wrapper env-1 w-full" onclick="toggleEnvelope(1)">
+                    <div class="envelope-container">
+                        <div class="envelope-back"></div>
+                        
+                        <div class="envelope-letter">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-pink-100 pb-2 mb-2">
+                                    <span class="text-xs font-extrabold text-[#9b3560] bg-[#fcebf2] px-2.5 py-0.5 rounded-md border border-[#e4a5be]">أولاً ✨</span>
+                                    <i data-lucide="clock" class="w-4 h-4 text-[#b84a78]"></i>
+                                </div>
+                                <h3 class="font-extrabold text-slate-800 text-sm sm:text-base leading-snug mb-1.5">
+                                    أولاً: قوانين الحضور والانضباط المدرسي
+                                </h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                    الالتزام بالوقت، رصد الغياب والتأخر، الاستعداد المسبق، وتهيئة المكان المناسب للدراسة.
+                                </p>
+                            </div>
+                            
+                            <button onclick="event.stopPropagation(); openModal(1)" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#b84a78] to-[#c9628d] hover:from-[#a13d67] hover:to-[#b5537c] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs border border-[#f5df93]/80 transition cursor-pointer">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#f7e6b5]"></i>
+                                <span>قراءة البطاقة كاملة</span>
+                            </button>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-pocket">
+                            <span class="text-[11px] font-extrabold text-[#9b3560] bg-white/95 border border-[#e4a5be] px-3 py-0.5 rounded-full mb-1">الظرف الأول ✨</span>
+                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">أولاً: قوانين الحضور والانضباط المدرسي</h4>
+                            <span class="text-[11px] font-bold text-[#9b3560] mt-1 flex items-center gap-1">
+                                <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+                                <span>انقر لفتح الظرف</span>
+                            </span>
+                        </div>
+                        <div class="envelope-flap"></div>
+                        
+                        <div class="envelope-seal">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-2">
+                    <button onclick="toggleEnvelope(1)" id="btn-toggle-1" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#fcebf2] text-[#9b3560] border border-[#e4a5be] hover:bg-[#f9d5e4] transition cursor-pointer">
+                        فتح الظرف
+                    </button>
+                    <button onclick="openModal(1)" class="px-4 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer">
+                        قراءة البطاقة كاملة
+                    </button>
+                </div>
+            </div>
+
+            <!-- الظرف الثاني: أخضر نعناعي هادئ -->
+            <div class="flex flex-col items-center">
+                <div id="env-wrapper-2" class="envelope-wrapper env-2 w-full" onclick="toggleEnvelope(2)">
+                    <div class="envelope-container">
+                        <div class="envelope-back"></div>
+                        
+                        <div class="envelope-letter">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                                    <span class="text-xs font-extrabold text-[#236d50] bg-[#e7f6ef] px-2.5 py-0.5 rounded-md border border-[#9bd7bd]">ثانياً</span>
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-[#2e8b67]"></i>
+                                </div>
+                                <h3 class="font-extrabold text-slate-800 text-sm sm:text-base leading-snug mb-1.5">
+                                    ثانياً: قواعد السلوك والتفاعل داخل الفصل
+                                </h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                    الدخول بالاسم الصريح، آداب الميكروفون والكاميرا، الاحترام المتبادل، وحماية الخصوصية.
+                                </p>
+                            </div>
+                            
+                            <button onclick="event.stopPropagation(); openModal(2)" class="w-full py-2 px-3 rounded-xl bg-[#2e8b67] hover:bg-[#257355] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>قراءة البطاقة كاملة</span>
+                            </button>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-pocket">
+                            <span class="text-[11px] font-extrabold text-[#236d50] bg-white/95 px-3 py-0.5 rounded-full mb-1 border border-[#9bd7bd]">الظرف الثاني</span>
+                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">ثانياً: قواعد السلوك والتفاعل داخل الفصل</h4>
+                            <span class="text-[11px] font-bold text-[#236d50] mt-1 flex items-center gap-1">
+                                <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+                                <span>انقر لفتح الظرف</span>
+                            </span>
+                        </div>
+                        <div class="envelope-flap"></div>
+                        
+                        <div class="envelope-seal">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-2">
+                    <button onclick="toggleEnvelope(2)" id="btn-toggle-2" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#e7f6ef] text-[#236d50] border border-[#9bd7bd] hover:bg-[#c9eedd] transition cursor-pointer">
+                        فتح الظرف
+                    </button>
+                    <button onclick="openModal(2)" class="px-4 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer">
+                        قراءة البطاقة كاملة
+                    </button>
+                </div>
+            </div>
+
+            <!-- الظرف الثالث: بنفسجي ناعم -->
+            <div class="flex flex-col items-center">
+                <div id="env-wrapper-3" class="envelope-wrapper env-3 w-full" onclick="toggleEnvelope(3)">
+                    <div class="envelope-container">
+                        <div class="envelope-back"></div>
+                        
+                        <div class="envelope-letter">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                                    <span class="text-xs font-extrabold text-[#57418c] bg-[#f0ecfa] px-2.5 py-0.5 rounded-md border border-[#b9a9e3]">ثالثاً</span>
+                                    <i data-lucide="book-open-check" class="w-4 h-4 text-[#6f56a8]"></i>
+                                </div>
+                                <h3 class="font-extrabold text-slate-800 text-sm sm:text-base leading-snug mb-1.5">
+                                    ثالثاً: الواجبات والتقييمات والأنشطة
+                                </h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                    إنجاز المهام في وقتها، الاعتماد على النفس في الحل، ومتابعة الإعلانات المدرسية.
+                                </p>
+                            </div>
+                            
+                            <button onclick="event.stopPropagation(); openModal(3)" class="w-full py-2 px-3 rounded-xl bg-[#6f56a8] hover:bg-[#5c4590] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>قراءة البطاقة كاملة</span>
+                            </button>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-pocket">
+                            <span class="text-[11px] font-extrabold text-[#57418c] bg-white/95 px-3 py-0.5 rounded-full mb-1 border border-[#b9a9e3]">الظرف الثالث</span>
+                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">ثالثاً: الواجبات والتقييمات والأنشطة</h4>
+                            <span class="text-[11px] font-bold text-[#57418c] mt-1 flex items-center gap-1">
+                                <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+                                <span>انقر لفتح الظرف</span>
+                            </span>
+                        </div>
+                        <div class="envelope-flap"></div>
+                        
+                        <div class="envelope-seal">
+                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-2">
+                    <button onclick="toggleEnvelope(3)" id="btn-toggle-3" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#f0ecfa] text-[#57418c] border border-[#b9a9e3] hover:bg-[#dcd3f5] transition cursor-pointer">
+                        فتح الظرف
+                    </button>
+                    <button onclick="openModal(3)" class="px-4 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer">
+                        قراءة البطاقة كاملة
+                    </button>
+                </div>
+            </div>
+
+            <!-- الظرف الرابع: ذهبي / خوخي دافئ -->
+            <div class="flex flex-col items-center">
+                <div id="env-wrapper-4" class="envelope-wrapper env-4 w-full" onclick="toggleEnvelope(4)">
+                    <div class="envelope-container">
+                        <div class="envelope-back"></div>
+                        
+                        <div class="envelope-letter">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                                    <span class="text-xs font-extrabold text-[#9b4f26] bg-[#fdf0e6] px-2.5 py-0.5 rounded-md border border-[#e7bc97]">رابعاً</span>
+                                    <i data-lucide="heart-handshake" class="w-4 h-4 text-[#c26a3a]"></i>
+                                </div>
+                                <h3 class="font-extrabold text-slate-800 text-sm sm:text-base leading-snug mb-1.5">
+                                    رابعاً: رسالة شكر وتقدير لولي الأمر
+                                </h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                    انضباط الطالب/ـة في الحضور ونبذ ثقافة الغياب مسؤولية مشتركة بين الأسرة والمدرسة...
+                                </p>
+                            </div>
+                            
+                            <button onclick="event.stopPropagation(); openModal(4)" class="w-full py-2 px-3 rounded-xl bg-[#c26a3a] hover:bg-[#a9582c] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>قراءة البطاقة كاملة</span>
+                            </button>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-pocket">
+                            <span class="text-[11px] font-extrabold text-[#9b4f26] bg-white/95 px-3 py-0.5 rounded-full mb-1 border border-[#e7bc97]">الظرف الرابع</span>
+                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">رابعاً: رسالة شكر وتقدير لولي الأمر</h4>
+                            <span class="text-[11px] font-bold text-[#9b4f26] mt-1 flex items-center gap-1">
+                                <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+                                <span>انقر لفتح الظرف</span>
+                            </span>
+                        </div>
+                        <div class="envelope-flap"></div>
+                        
+                        <div class="envelope-seal">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-2">
+                    <button onclick="toggleEnvelope(4)" id="btn-toggle-4" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#fdf0e6] text-[#9b4f26] border border-[#e7bc97] hover:bg-[#f8dec8] transition cursor-pointer">
+                        فتح الظرف
+                    </button>
+                    <button onclick="openModal(4)" class="px-4 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer">
+                        قراءة البطاقة كاملة
+                    </button>
+                </div>
+            </div>
+
+            <!-- الظرف الخامس: تركوازي هادئ -->
+            <div class="flex flex-col items-center md:col-span-2 md:max-w-md md:mx-auto w-full">
+                <div id="env-wrapper-5" class="envelope-wrapper env-5 w-full" onclick="toggleEnvelope(5)">
+                    <div class="envelope-container">
+                        <div class="envelope-back"></div>
+                        
+                        <div class="envelope-letter">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                                    <span class="text-xs font-extrabold text-[#226f72] bg-[#e6f6f6] px-2.5 py-0.5 rounded-md border border-[#99d5d7]">خامساً</span>
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-[#2a8a8e]"></i>
+                                </div>
+                                <h3 class="font-extrabold text-slate-800 text-sm sm:text-base leading-snug mb-1.5">
+                                    خامساً: شكر وتقدير لقيادة المدرسة والمعلمات والإداريات
+                                </h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                    رسالة شكر وعرفان لمديرة المدرسة الفاضلة، ووكيلة المدرسة، والمعلمات، والإداريات المتميزات...
+                                </p>
+                            </div>
+                            
+                            <button onclick="event.stopPropagation(); openModal(5)" class="w-full py-2 px-3 rounded-xl bg-[#2a8a8e] hover:bg-[#227477] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>قراءة البطاقة كاملة</span>
+                            </button>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-pocket">
+                            <span class="text-[11px] font-extrabold text-[#226f72] bg-white/95 px-3 py-0.5 rounded-full mb-1 border border-[#99d5d7]">الظرف الخامس</span>
+                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">خامساً: شكر وتقدير لقيادة المدرسة والمعلمات والإداريات</h4>
+                            <span class="text-[11px] font-bold text-[#226f72] mt-1 flex items-center gap-1">
+                                <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+                                <span>انقر لفتح الظرف</span>
+                            </span>
+                        </div>
+                        <div class="envelope-flap"></div>
+                        
+                        <div class="envelope-seal">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-2">
+                    <button onclick="toggleEnvelope(5)" id="btn-toggle-5" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#e6f6f6] text-[#226f72] border border-[#99d5d7] hover:bg-[#cbecee] transition cursor-pointer">
+                        فتح الظرف
+                    </button>
+                    <button onclick="openModal(5)" class="px-4 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-2xs transition cursor-pointer">
+                        قراءة البطاقة كاملة
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-16 text-center bg-white/90 backdrop-blur-xs rounded-2xl p-5 border border-slate-200/80 max-w-2xl mx-auto shadow-2xs">
+            <p class="font-extrabold text-slate-800 text-sm sm:text-base">
+                مدرسة سوق الليل والمقرقم الابتدائية — وزارة التعليم
+            </p>
+            <p class="mt-1 font-bold text-[#2a8a8e] text-xs sm:text-sm">
+                إعداد: المساعد الإداري / آمنة شعبي ✨
+            </p>
+        </footer>
+    </div>
+
+    <!-- ==========================================
+         3. النافذة المنبثقة (Modal) لعرض البطاقة بحجم كبير
+         ========================================== -->
+    <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm transition-opacity duration-300" onclick="closeModal()">
+        <div id="printable-area" class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border-4 border-[#99d5d7] p-6 sm:p-8 transform transition-all scale-95 opacity-0" onclick="event.stopPropagation()">
+            
+            <!-- زر الإغلاق -->
+            <button onclick="closeModal()" class="no-print absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition cursor-pointer" title="إغلاق">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- ترويسة البطاقة المكبرة مع شعار وزارة التعليم واسم المدرسة والتوقيع -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4 mb-6 pl-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#2a8a8e] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-[#2a8a8e]">وزارة التعليم • المملكة العربية السعودية</div>
+                        <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">مدرسة سوق الليل والمقرقم الابتدائية</h4>
+                    </div>
+                </div>
+                <div class="text-xs font-extrabold bg-[#f0ecfa] text-[#57418c] px-3 py-1.5 rounded-xl border border-[#b9a9e3]">
+                    إعداد: المساعد الإداري / آمنة شعبي
+                </div>
+            </div>
+
+            <!-- محتوى البطاقة الديناميكي -->
+            <div id="modalContent"></div>
+
+            <!-- توقيع أسفل البطاقة -->
+            <div class="mt-6 pt-4 border-t border-dashed border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right bg-slate-50/90 p-3.5 rounded-2xl">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-800">
+                    المساعد الإداري: <span class="text-[#2a8a8e]">آمنة شعبي</span>
+                </div>
+                <div class="text-xs font-bold text-slate-500">
+                    مدرسة سوق الليل والمقرقم الابتدائية
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات أسفل البطاقة (نسخ النص / طباعة البطاقة / إغلاق) -->
+            <div class="no-print mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="copyCardText()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4 text-[#2a8a8e]"></i>
+                        <span>نسخ النص</span>
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-[#2a8a8e] hover:bg-[#227477] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-2xs transition cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>طباعة البطاقة</span>
+                    </button>
+                </div>
+
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه لطيفة (Toast Notification) عند نسخ النص -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-slate-800 text-white text-sm font-bold shadow-xl transition-all">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-[#81c6a8]"></i>
+        <span id="toastMessage">تم نسخ النص بنجاح! يمكنك لصقه ومشاركته في الواتساب أو المنصة.</span>
+    </div>
+
+    <script>
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        // المتغيرات العامة
+        let soundEnabled = true;
+        let allOpened = false;
+        let currentModalId = 1;
+
+        // بيانات الأظرف الخمسة بالألوان الأولى الهادئة والمريحة للعين
+        const cardsData = {
+            1: {
+                badge: "الظرف الأول ✨",
+                badgeColor: "bg-[#fcebf2] text-[#9b3560] border-[#e4a5be]",
+                borderTheme: "border-[#e4a5be]",
+                title: "أولاً: قوانين الحضور والانضباط المدرسي",
+                isMessageCard: false,
+                items: [
+                    {
+                        num: "1",
+                        title: "الالتزام بالوقت",
+                        desc: "الدخول إلى منصة التعلم عن بُعد (منصة مدرستي / تيمز) قبل بدء الحصة الدراسية بـ 5 دقائق على الأقل.",
+                        icon: "clock",
+                        bg: "bg-[#fff8fb]",
+                        iconBg: "bg-gradient-to-br from-[#b84a78] to-[#c9628d] text-[#fffdf5] border border-[#f5df93]",
+                        border: "border-[#ecc0d1]"
+                    },
+                    {
+                        num: "2",
+                        title: "رصد الغياب والتأخر",
+                        desc: "يُحتسب الحضور والغياب إلكترونياً في كل حصة دراسية، وفي حال وجود ظرف طارئ أو عذر طبي، يلزم إبلاغ إدارة المدرسة وتقديم العذر رسمياً عبر المنصة.",
+                        icon: "clipboard-check",
+                        bg: "bg-[#fff8fb]",
+                        iconBg: "bg-gradient-to-br from-[#b84a78] to-[#c9628d] text-[#fffdf5] border border-[#f5df93]",
+                        border: "border-[#ecc0d1]"
+                    },
+                    {
+                        num: "3",
+                        title: "الاستعداد المسبق",
+                        desc: "تجهيز الجهاز وشحنه بالكامل، والتأكد من جودة الاتصال بالإنترنت قبل بدء اليوم الدراسي.",
+                        icon: "battery-charging",
+                        bg: "bg-[#fff8fb]",
+                        iconBg: "bg-gradient-to-br from-[#b84a78] to-[#c9628d] text-[#fffdf5] border border-[#f5df93]",
+                        border: "border-[#ecc0d1]"
+                    },
+                    {
+                        num: "4",
+                        title: "تهيئة المكان",
+                        desc: "الجلوس في مكان هادئ ومناسب للدراسة، بعيداً عن الضوضاء والمشتتات، مع الالتزام بالزي المدرسي أو المظهر اللائق.",
+                        icon: "home",
+                        bg: "bg-[#fff8fb]",
+                        iconBg: "bg-gradient-to-br from-[#b84a78] to-[#c9628d] text-[#fffdf5] border border-[#f5df93]",
+                        border: "border-[#ecc0d1]"
+                    }
+                ]
+            },
+            2: {
+                badge: "الظرف الثاني",
+                badgeColor: "bg-[#e7f6ef] text-[#236d50] border-[#9bd7bd]",
+                borderTheme: "border-[#9bd7bd]",
+                title: "ثانياً: قواعد السلوك والتفاعل داخل الفصل",
+                isMessageCard: false,
+                items: [
+                    {
+                        num: "1",
+                        title: "الدخول بالاسم الصريح",
+                        desc: "الالتزام بالدخول بالاسم الثلاثي الصريح للطالب/ـة كما هو مسجل في نظام نور.",
+                        icon: "user-check",
+                        bg: "bg-[#f4fbf7]",
+                        iconBg: "bg-[#2e8b67] text-white",
+                        border: "border-[#cee9dc]"
+                    },
+                    {
+                        num: "2",
+                        title: "آداب الميكروفون والكاميرا",
+                        desc: "إغلاق الميكروفون أثناء شرح المعلم، وعدم فتحه إلا بعد الاستئذان برفع اليد الإلكترونية، والالتزام بضوابط الكاميرا حسب توجيه المعلم.",
+                        icon: "mic-off",
+                        bg: "bg-[#f4fbf7]",
+                        iconBg: "bg-[#2e8b67] text-white",
+                        border: "border-[#cee9dc]"
+                    },
+                    {
+                        num: "3",
+                        title: "الاحترام المتبادل",
+                        desc: "التحلي بالأخلاق الإسلامية واحترام المعلمين والزملاء أثناء النقاشات الصفية، واستخدام المحادثة الكتابية (الشات) للأسئلة العلمية فقط.",
+                        icon: "message-square-heart",
+                        bg: "bg-[#f4fbf7]",
+                        iconBg: "bg-[#2e8b67] text-white",
+                        border: "border-[#cee9dc]"
+                    },
+                    {
+                        num: "4",
+                        title: "حماية الخصوصية",
+                        desc: "يُمنع منعاً باتاً تصوير الشاشة أو تسجيل الدروس أو نشر روابط الفصول الافتراضية لأشخاص من خارج المدرسة، تجنباً للمساءلة النظامية.",
+                        icon: "shield-alert",
+                        bg: "bg-[#f4fbf7]",
+                        iconBg: "bg-[#2e8b67] text-white",
+                        border: "border-[#cee9dc]"
+                    }
+                ]
+            },
+            3: {
+                badge: "الظرف الثالث",
+                badgeColor: "bg-[#f0ecfa] text-[#57418c] border-[#b9a9e3]",
+                borderTheme: "border-[#b9a9e3]",
+                title: "ثالثاً: الواجبات والتقييمات والأنشطة",
+                isMessageCard: false,
+                items: [
+                    {
+                        num: "1",
+                        title: "إنجاز المهام في وقتها",
+                        desc: "الالتزام بحل الواجبات الإلكترونية والأنشطة الصفية وتسليمها قبل انتهاء الموعد المحدد في المنصة.",
+                        icon: "file-check-2",
+                        bg: "bg-[#f8f6fd]",
+                        iconBg: "bg-[#6f56a8] text-white",
+                        border: "border-[#dfd7f3]"
+                    },
+                    {
+                        num: "2",
+                        title: "الاعتماد على النفس",
+                        desc: "الحرص على أن يقوم الطالب بحل واجباته واختباراته بنفسه لتعزيز الفهم الحقيقي وقياس مستواه الدراسي بدقة.",
+                        icon: "award",
+                        bg: "bg-[#f8f6fd]",
+                        iconBg: "bg-[#6f56a8] text-white",
+                        border: "border-[#dfd7f3]"
+                    },
+                    {
+                        num: "3",
+                        title: "متابعة الإعلانات",
+                        desc: "الاطلاع المستمر على الإشعارات والرسائل الواردة من المعلمين وإدارة المدرسة عبر المنصة.",
+                        icon: "bell-ring",
+                        bg: "bg-[#f8f6fd]",
+                        iconBg: "bg-[#6f56a8] text-white",
+                        border: "border-[#dfd7f3]"
+                    }
+                ]
+            },
+            4: {
+                badge: "الظرف الرابع",
+                badgeColor: "bg-[#fdf0e6] text-[#9b4f26] border-[#e7bc97]",
+                borderTheme: "border-[#e7bc97]",
+                title: "رابعاً: رسالة شكر وتقدير لولي الأمر",
+                isMessageCard: true,
+                themeType: "peach",
+                messageText: "انضباط الطالب/ـة في الحضور ونبذ ثقافة الغياب مسؤولية مشتركة بين الأسرة والمدرسة؛ نشكر لكم تعاونكم المستمر وحرصكم على مستقبل أبنائنا وبناتنا.",
+                signature: "المساعد الإداري: آمنة شعبي — مدرسة سوق الليل والمقرقم الابتدائية"
+            },
+            5: {
+                badge: "الظرف الخامس",
+                badgeColor: "bg-[#e6f6f6] text-[#226f72] border-[#99d5d7]",
+                borderTheme: "border-[#99d5d7]",
+                title: "خامساً: شكر وتقدير لقيادة المدرسة والمعلمات والإداريات",
+                isMessageCard: true,
+                themeType: "tealSoft",
+                recipients: "إلى: مديرة المدرسة الفاضلة، ووكيلة المدرسة، والمعلمات، والإداريات المتميزات في مدرسة سوق الليل والمقرقم الابتدائية",
+                messageText: "أتقدم إليكن بخالص الشكر وعظيم التقدير والعرفان؛ نظير جهودكن العظيمة وعطائكن المستمر وتفانيكن المخلص في إنجاح العملية التعليمية والإدارية عن بُعد، وتذليل كافة الصعاب لضمان استمرار رحلة التعلم والتميز لأبنائنا وبناتنا الطلاب، سائلين الله عز وجل لكن دوام التوفيق والسداد وأن يبارك في جهودكن.",
+                signature: "مُقدّمة الشكر: المساعد الإداري / آمنة شعبي — مدرسة سوق الليل والمقرقم الابتدائية"
+            }
+        };
+
+        // تشغيل صوت لطيف باستخدام Tone.js عند فتح/إغلاق الظرف
+        function playEnvelopeSound(isOpening) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.02, decay: 0.15, sustain: 0.05, release: 0.4 }
+                }).toDestination();
+                synth.volume.value = -14;
+
+                if (isOpening) {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
+                } else {
+                    synth.triggerAttackRelease(["G4", "C4"], "16n");
+                }
+            } catch (e) {
+                console.warn("Audio skipped:", e);
+            }
+        }
+
+        // تفعيل/كتم الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+            if (soundEnabled) {
+                icon.setAttribute('data-lucide', 'volume-2');
+                icon.classList.replace('text-slate-400', 'text-[#2a8a8e]');
+                text.textContent = 'الصوت: مفعّل';
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+                icon.classList.replace('text-[#2a8a8e]', 'text-slate-400');
+                text.textContent = 'الصوت: صامت';
+            }
+            lucide.createIcons();
+        }
+
+        // فتح أو إغلاق ظرف واحد
+        function toggleEnvelope(id) {
+            const wrapper = document.getElementById(`env-wrapper-${id}`);
+            const btn = document.getElementById(`btn-toggle-${id}`);
+            const isOpen = wrapper.classList.toggle('is-open');
+            
+            playEnvelopeSound(isOpen);
+            btn.textContent = isOpen ? 'إغلاق الظرف' : 'فتح الظرف';
+            updateToggleAllButtonState();
+        }
+
+        // زر فتح جميع الأظرف / إغلاق الكل
+        function toggleAllEnvelopes() {
+            allOpened = !allOpened;
+            playEnvelopeSound(allOpened);
+            
+            [1, 2, 3, 4, 5].forEach(id => {
+                const wrapper = document.getElementById(`env-wrapper-${id}`);
+                const btn = document.getElementById(`btn-toggle-${id}`);
+                if (allOpened) {
+                    wrapper.classList.add('is-open');
+                    btn.textContent = 'إغلاق الظرف';
+                } else {
+                    wrapper.classList.remove('is-open');
+                    btn.textContent = 'فتح الظرف';
+                }
+            });
+            updateToggleAllButtonUI();
+        }
+
+        // تحديث حالة زر فتح/إغلاق الكل بناءً على الأظرف المفتوحة
+        function updateToggleAllButtonState() {
+            const openCount = [1, 2, 3, 4, 5].filter(id => 
+                document.getElementById(`env-wrapper-${id}`).classList.contains('is-open')
+            ).length;
+            allOpened = (openCount === 5);
+            updateToggleAllButtonUI();
+        }
+
+        function updateToggleAllButtonUI() {
+            const btnText = document.getElementById('toggleAllText');
+            const btnIcon = document.getElementById('toggleAllIcon');
+            if (allOpened) {
+                btnText.textContent = 'إغلاق الكل';
+                btnIcon.setAttribute('data-lucide', 'mail');
+            } else {
+                btnText.textContent = 'فتح جميع الأظرف';
+                btnIcon.setAttribute('data-lucide', 'mail-open');
+            }
+            lucide.createIcons();
+        }
+
+        // فتح النافذة المنبثقة (Modal) لعرض البطاقة كاملة
+        function openModal(id) {
+            currentModalId = id;
+            const data = cardsData[id];
+            const modal = document.getElementById('cardModal');
+            const printable = document.getElementById('printable-area');
+            const contentDiv = document.getElementById('modalContent');
+
+            // فتح الظرف في الخلفية إن لم يكن مفتوحاً
+            const wrapper = document.getElementById(`env-wrapper-${id}`);
+            if (!wrapper.classList.contains('is-open')) {
+                wrapper.classList.add('is-open');
+                document.getElementById(`btn-toggle-${id}`).textContent = 'إغلاق الظرف';
+                updateToggleAllButtonState();
+            }
+            playEnvelopeSound(true);
+
+            // تغيير لون إطار البطاقة المكبرة حسب لون الظرف
+            printable.className = `relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border-4 ${data.borderTheme} p-6 sm:p-8 transform transition-all scale-95 opacity-0`;
+
+            if (data.isMessageCard) {
+                const isTeal = data.themeType === "tealSoft";
+                const cardBoxClasses = isTeal
+                    ? "p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#e6f6f6] to-[#f5fbfb] border-2 border-[#99d5d7] text-center relative shadow-inner"
+                    : "p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#fdf0e6] to-[#fff9f4] border-2 border-[#e7bc97] text-center relative shadow-inner";
+                const iconBoxClasses = isTeal
+                    ? "w-14 h-14 rounded-2xl bg-[#2a8a8e] text-white flex items-center justify-center mx-auto mb-4 shadow-2xs"
+                    : "w-14 h-14 rounded-2xl bg-[#c26a3a] text-white flex items-center justify-center mx-auto mb-4 shadow-2xs";
+                const textClasses = "text-slate-800 font-extrabold text-base sm:text-lg leading-loose mb-6";
+                const iconName = isTeal ? "award" : "heart-handshake";
+                const sigClasses = isTeal
+                    ? "inline-block px-4 py-2 rounded-xl bg-white border border-[#99d5d7] text-[#226f72] font-extrabold text-xs sm:text-sm shadow-2xs"
+                    : "inline-block px-4 py-2 rounded-xl bg-white border border-[#e7bc97] text-[#9b4f26] font-extrabold text-xs sm:text-sm shadow-2xs";
+                const recipientsHtml = data.recipients
+                    ? `<div class="mb-4 px-4 py-2 rounded-xl bg-white/95 border ${isTeal ? 'border-[#99d5d7] text-[#226f72]' : 'border-[#e4a5be] text-[#9b3560]'} font-extrabold text-xs sm:text-sm inline-block">${data.recipients}</div>`
+                    : "";
+
+                contentDiv.innerHTML = `
+                    <div class="text-center mb-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold border ${data.badgeColor} mb-2">
+                            ${data.badge}
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+                            ${data.title}
+                        </h2>
+                    </div>
+
+                    <div class="${cardBoxClasses}">
+                        <div class="${iconBoxClasses}">
+                            <i data-lucide="${iconName}" class="w-8 h-8"></i>
+                        </div>
+                        ${recipientsHtml}
+                        <p class="${textClasses}">
+                            "${data.messageText}"
+                        </p>
+                        <div class="${sigClasses}">
+                            ${data.signature}
+                        </div>
+                    </div>
+                `;
+            } else {
+                const itemsHtml = data.items.map(item => `
+                    <div class="p-4 rounded-2xl ${item.bg} border ${item.border} flex items-start gap-3.5 transition hover:shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0 font-extrabold text-base shadow-2xs">
+                            ${item.num}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <i data-lucide="${item.icon}" class="w-4 h-4 text-slate-600"></i>
+                                <h5 class="font-extrabold text-slate-800 text-sm sm:text-base">${item.title}:</h5>
+                            </div>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">${item.desc}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                contentDiv.innerHTML = `
+                    <div class="text-center mb-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold border ${data.badgeColor} mb-2">
+                            ${data.badge}
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+                            ${data.title}
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        ${itemsHtml}
+                    </div>
+                `;
+            }
+
+            // إظهار النافذة بحركة سلسة
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                printable.classList.remove('scale-95', 'opacity-0');
+                printable.classList.add('scale-100', 'opacity-100');
+            }, 20);
+        }
+
+        // إغلاق النافذة المنبثقة
+        function closeModal() {
+            const modal = document.getElementById('cardModal');
+            const printable = document.getElementById('printable-area');
+            
+            printable.classList.remove('scale-100', 'opacity-100');
+            printable.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // نسخ نص البطاقة للمشاركة في الواتساب أو المنصة
+        function copyCardText() {
+            const data = cardsData[currentModalId];
+            let textToCopy = `🏫 *مدرسة سوق الليل والمقرقم الابتدائية - وزارة التعليم*\n`;
+            textToCopy += `📌 *${data.title}*\n\n`;
+            
+            if (data.isMessageCard) {
+                if (data.recipients) {
+                    textToCopy += `💐 *${data.recipients}*\n\n`;
+                }
+                textToCopy += `"${data.messageText}"\n\n`;
+                textToCopy += `✍️ *${data.signature}*`;
+            } else {
+                data.items.forEach(item => {
+                    textToCopy += `${item.num}. *${item.title}:* ${item.desc}\n`;
+                });
+                textToCopy += `\n✍️ *إعداد: المساعد الإداري / آمنة شعبي — مدرسة سوق الليل والمقرقم الابتدائية*`;
+            }
+
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("تم نسخ النص بنجاح! يمكنك لصقه ومشاركته في الواتساب أو المنصة.");
+            } catch (err) {
+                showToast("يرجى تحديد النص ونسخه يدوياً.");
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // إظهار إشعار التنبيه المؤقت
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // إغلاق النافذة المنبثقة عند الضغط على زر Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
